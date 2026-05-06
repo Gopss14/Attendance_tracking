@@ -13,7 +13,7 @@ public class OdRequest {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @Column(name = "employee_id")
     private String employeeId;

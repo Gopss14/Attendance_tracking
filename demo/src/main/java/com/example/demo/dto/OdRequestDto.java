@@ -6,8 +6,8 @@ import lombok.Data;
 public class OdRequestDto {
 
     private String employeeId;
-    private String date;       // "2026-02-13"
-    private String startTime;  // "16:00:00"
-    private String endTime;    // "20:00:00"
-    private String type;       // WTF
+    private String date;
+    private String startTime;
+    private String endTime;
+    private String type;
 }

@@ -15,29 +15,6 @@ public class AttendanceController {
 
     private final AttendanceService attendanceService;
 
-    // POST /api/od
-//    @PostMapping("/od")
-//    public ResponseEntity<?> submitOd(@RequestBody OdRequestDto dto) {
-//        try {
-//            attendanceService.submitOdRequest(dto);
-//            return ResponseEntity.ok(Map.of("message", "OD request submitted successfully"));
-//        } catch (RuntimeException e) {
-//            return ResponseEntity.status(404).body(Map.of("message", e.getMessage()));
-//        }
-//    }
-
-    // PUT /api/request/approve/:id
-//    @PutMapping("/request/approve/{id}")
-//    public ResponseEntity<?> approveRequest(@PathVariable Integer id,   // Integer not Long
-//                                            @RequestBody ApproveRequestDto dto) {
-//        try {
-//            String msg = attendanceService.approveRequest(id, dto);
-//            return ResponseEntity.ok(Map.of("message", msg));
-//        } catch (RuntimeException e) {
-//            return ResponseEntity.status(404).body(Map.of("message", e.getMessage()));
-//        }
-//    }
-
     // GET /api/attendance
     @GetMapping("/attendance")
     public ResponseEntity<?> getAll() {

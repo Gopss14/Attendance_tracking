@@ -106,6 +106,7 @@ public class AttendanceService {
 
             AttendanceResponseDto dto = new AttendanceResponseDto();
 
+            dto.setId(a.getId()); // ADD THIS
             dto.setEmployeeId(a.getEmployeeId());
             dto.setName(a.getName());
             dto.setDate(a.getDate().toString());
@@ -115,11 +116,12 @@ public class AttendanceService {
             dto.setTotalBreakHours(a.getTotalBreakHours());
             dto.setSourceDetail(a.getSourceDetail());
 
-            // ✅ Sessions
+            // Sessions
             dto.setSessions(
                     a.getSessions() == null ? List.of() :
                             a.getSessions().stream().map(s -> {
                                 SessionDto sd = new SessionDto();
+                                sd.setId(s.getId()); // ADD THIS
                                 sd.setCheckIn(s.getCheckIn());
                                 sd.setCheckOut(s.getCheckOut());
                                 sd.setWorkedSec(s.getWorkedSec());
@@ -130,16 +132,16 @@ public class AttendanceService {
                                 return sd;
                             }).toList()
             );
-
-            // ✅ NEW: Fetch OD from DB
+            //  NEW: Fetch OD from DB
             List<OdRequest> ods = odRepo.findByEmployeeIdAndDate(
                     a.getEmployeeId(),
                     a.getDate()
             );
 
-            // ✅ Map OD to response
+            // Map OD to response
             List<Map<String, Object>> odList = ods.stream().map(o -> {
                 Map<String, Object> map = new HashMap<>();
+                map.put("id", o.getId()); //  ADD THIS
                 map.put("startTime", o.getStartTime().toString());
                 map.put("endTime", o.getEndTime().toString());
                 map.put("type", o.getType());
@@ -147,7 +149,7 @@ public class AttendanceService {
                 return map;
             }).toList();
 
-            // ✅ Only add if exists (important)
+            // Only add if exists (important)
             if (!odList.isEmpty()) {
                 dto.setOd(odList);
             }
